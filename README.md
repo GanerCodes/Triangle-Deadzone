@@ -1,13 +1,20 @@
 ## Triangle deadzone
 
 Features:  
-• Triangle deadzone  
+• Corner triangles + side triangles + center deadzone  
 • Paddle support for Heart Controller
 
 Install: `./build.sh`  
-Usage: `./enable.sh [deadzone from 0-100 (default 35)]`
+Usage: `./enable.sh [corner size from 0-100 (default 35)]`
 
-Also, `/sys/module/xpad/parameters/corner_deadzone` can control the corner deadzone size module parameter
+Also, in `/sys/module/xpad/parameters/` you can configure:
+| Parameter    | Meaning                          |
+| ------------ | -------------------------------- |
+| g_deadzone   | Center deadzone percent          |
+| g_corner     | Corner expansion percent         |
+| g_side_outer | Outer edge triangle size percent |
+| g_side_inner | Inner edge triangle size percent |
+| g_side_depth | Edge triangle depth percent      |
 
 Note - his is only tested with these controllers:  
 • Thrustmaster Heart Controller  
